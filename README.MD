@@ -111,4 +111,32 @@ Les chiffres varient selon les études et les périmètres ; il faut les lire co
 - **CI/CD** : éviter les pipelines redondants, utiliser le cache de dépendances, ne relancer que ce qui est impacté.
 - **Rétention des données** : politique de purge et d'archivage, pas de stockage "au cas où".
 
+---
+
+## 8. Appliquer le green code sur MediLabSolutions
+
+MediLabSolutions est composé de 5 services Spring Boot (`gateway`, `back-user`, `back-case`, `back-note`, `back-noteProcess`), d'un front Angular, de PostgreSQL (auth, case) et MongoDB (notes), orchestrés par `docker/docker-compose.yml`.
+
+### Backend
+
+- **Dépendances** : auditer les `pom.xml` (`mvn dependency:analyze`) et retirer les starters inutilisés dans chaque microservice.
+- **Données** : paginer `GET /notes` et les listes de patients/cas, utiliser des projections (DTO), indexer `patId` côté MongoDB et éviter le N+1 entre `back-note` et `back-case`.
+- **Appels inter-services** : mettre en cache (Caffeine) les infos patient appelées par `back-note` vers `back-case`, et limiter les appels vers `back-noteProcess`.
+- **Ressources** : activer les threads virtuels (Java 25), `server.compression.enabled=true`, logs en `INFO`/`WARN` en production.
+- **Mesure** : exploiter les endpoints Actuator déjà présents (mémoire, CPU, temps de réponse).
+
+### Frontend
+
+- Routes en **lazy loading**, composants `OnPush`/signals, `track` dans les `@for`.
+- Analyser le bundle (`ng build --stats-json`) et ne conserver que les librairies nécessaires.
+- `debounceTime` + `switchMap` sur les recherches de patients et de notes.
+
+### Docker et infrastructure
+
+- Fixer les versions d'images (`mongo:latest`, `mongo-express:latest` et `dockhand:latest` sont à éviter) et préférer les images `-alpine`/JRE légères avec **builds multi-étapes**.
+- Définir `mem_limit`/`cpus` par service (right-sizing) ; Java en `-XX:MaxRAMPercentage`.
+- Ne lancer `mongo-express` et `dockhand` que par profil `dev` (`profiles:`), jamais en production.
+- Réduire la fréquence des healthchecks une fois les services démarrés ; mutualiser le cache Maven/npm dans la CI.
+- Purger le seeder (`APP_RESET`) et les données de démo hors environnement de test.
+
 

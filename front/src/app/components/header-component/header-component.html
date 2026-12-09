@@ -1,0 +1,14 @@
+<header>
+    <nav>
+        @if (userRole === 'USER' || userRole === 'ADMIN' || userRole === 'MEDIC') {
+            <a routerLink="/cases" routerLinkActive="active">Dossiers</a>
+        }
+        @if (userRole === 'ADMIN' || userRole === 'MEDIC') {
+            <a routerLink="/notes" routerLinkActive="active">Notes</a>
+        }
+        @if (userRole === 'ADMIN') {
+            <a routerLink="/users" routerLinkActive="active">Utilisateurs</a>
+        }
+    </nav>
+    <button type="button" (click)="logout()">Déconnexion</button>
+</header>

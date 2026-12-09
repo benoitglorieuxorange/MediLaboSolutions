@@ -1,0 +1,103 @@
+<section class="note-list">
+  <h2>Notes du patient</h2>
+
+  @if (errorMessage()) {
+    <p class="error" role="alert">{{ errorMessage() }}</p>
+  }
+  @if (successMessage()) {
+    <p class="success" role="status">{{ successMessage() }}</p>
+  }
+
+  <div class="table-wrapper">
+    <table>
+      <caption class="sr-only">Liste des notes médicales</caption>
+      <thead>
+        <tr>
+          <th scope="col">Patient</th>
+          <th scope="col">Taille</th>
+          <th scope="col">Poids</th>
+          <th scope="col">Fumeur</th>
+          <th scope="col">Hémoglobine</th>
+          <th scope="col">Cholestérol</th>
+          <th scope="col">Microalbumine</th>
+          <th scope="col">Statut de risque</th>
+          <th scope="col">Note</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (note of noteList(); track note.id) {
+          <tr>
+            <td>{{ note.patientId }}</td>
+            <td>{{ note.height }}</td>
+            <td>{{ note.weight }}</td>
+            <td>{{ note.isSmoker ? 'Oui' : 'Non' }}</td>
+            <td>{{ note.hemoglobin }}</td>
+            <td>{{ note.cholesterol }}</td>
+            <td>{{ note.microalbumin }}</td>
+            <td>{{ note.riskStatus ? riskStatusLabels[note.riskStatus] : '-' }}</td>
+            <td class="note-content">{{ note.patientNote }}</td>
+            <td>
+              <div class="actions">
+                <button type="button" class="btn-edit" (click)="editNote(note)" [attr.aria-label]="'Modifier la note du patient ' + note.patientId">Modifier</button>
+                <button type="button" class="btn-delete" (click)="deleteNote(note)" [attr.aria-label]="'Supprimer la note du patient ' + note.patientId">Supprimer</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="10">Aucune note enregistrée.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (patientId() !== null) {
+<section class="form-container">
+  <h3>{{ isEditing() ? 'Modifier la note' : 'Nouvelle note' }}</h3>
+  <form [formGroup]="noteForm" (ngSubmit)="submitForm()">
+    <div class="form-grid">
+      <div class="field">
+        <label for="note-patient">Identifiant du patient</label>
+        <input id="note-patient" type="number" formControlName="patientId" readonly required />
+      </div>
+      <div class="field">
+        <label for="note-height">Taille</label>
+        <input id="note-height" type="number" min="0" step="any" formControlName="height" />
+      </div>
+      <div class="field">
+        <label for="note-weight">Poids</label>
+        <input id="note-weight" type="number" min="0" step="any" formControlName="weight" />
+      </div>
+      <div class="field">
+        <label for="note-hemoglobin">Hémoglobine</label>
+        <input id="note-hemoglobin" type="number" min="0" step="any" formControlName="hemoglobin" />
+      </div>
+      <div class="field">
+        <label for="note-cholesterol">Cholestérol</label>
+        <input id="note-cholesterol" type="number" min="0" step="any" formControlName="cholesterol" />
+      </div>
+      <div class="field">
+        <label for="note-microalbumin">Microalbumine</label>
+        <input id="note-microalbumin" type="number" min="0" step="any" formControlName="microalbumin" />
+      </div>
+    </div>
+    <label class="checkbox" for="note-smoker">
+      <input id="note-smoker" type="checkbox" formControlName="isSmoker" />
+      Patient fumeur
+    </label>
+    <div class="field">
+      <label for="note-content">Note médicale</label>
+      <textarea id="note-content" rows="5" formControlName="patientNote" required></textarea>
+    </div>
+    <div class="actions form-actions">
+      <button type="submit" class="btn-primary">
+        {{ isEditing() ? 'Enregistrer les modifications' : 'Créer la note' }}
+      </button>
+      @if (isEditing()) {
+        <button type="button" class="btn-cancel" (click)="resetForm()">Annuler</button>
+      }
+    </div>
+  </form>
+</section>
+}

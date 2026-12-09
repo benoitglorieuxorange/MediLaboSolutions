@@ -1,0 +1,31 @@
+{
+  "folders": [
+    {
+      "name": "front",
+      "path": "front",
+    },
+    {
+      "name": "gateway",
+      "path": "gateway",
+    },
+    {
+      "name": "back-user",
+      "path": "back-user",
+    },
+    {
+      "name": "back-case",
+      "path": "back-case",
+    },
+    {
+      "name": "back-note",
+      "path": "back-note",
+    },
+    {
+      "name": "app",
+      "path": "app",
+    },
+  ],
+  "settings": {
+    "java.compile.nullAnalysis.mode": "automatic",
+  },
+}

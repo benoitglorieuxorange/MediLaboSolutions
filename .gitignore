@@ -1,0 +1,14 @@
+# Environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Generated dependencies and build output
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/
+
+# Runtime logs
+**/logs/
+*.log

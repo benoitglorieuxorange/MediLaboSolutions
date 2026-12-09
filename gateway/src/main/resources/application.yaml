@@ -1,0 +1,36 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: back-case-route
+              uri: ${BACK_CASE_URI:http://back-case:8082}
+              predicates:
+                - Path=/cases/**
+            - id: back-note-route
+              uri: ${BACK_NOTE_URI:http://back-note:8083}
+              predicates:
+                - Path=/api/notes/**
+            - id: back-user-users-route
+              uri: ${BACK_USER_URI:http://back-user:8081}
+              predicates:
+                - Path=/api/users/**
+            - id: back-user-auth-route
+              uri: ${BACK_USER_URI:http://back-user:8081}
+              predicates:
+                - Path=/auth/**
+
+logging:
+  level:
+    org:
+      springframework:
+        cloud:
+          gateway: DEBUG
+
+
+management:
+    endpoints:
+        web:
+    exposure:
+        include: health

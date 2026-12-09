@@ -1,0 +1,30 @@
+services:
+  back-note:
+    build: .
+    ports:
+      - "${BACK_NOTE_PORT:-8083}:8083"
+    environment:
+      SPRING_MONGODB_URI: mongodb://mongo:27017/medilabo_notes
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET doit etre defini}
+      APP_MODE: ${APP_MODE:-MOCKUP}
+      APP_RESET: ${APP_RESET:-false}
+      CASE_URL: ${CASE_URL:-http://host.docker.internal:8082}
+      PROCESS_URL: ${PROCESS_URL:-http://host.docker.internal:8084}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:8.0
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  mongo-data:

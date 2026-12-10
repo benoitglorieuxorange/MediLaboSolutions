@@ -1,6 +1,21 @@
 <<<<<<< README.md
 # MediLabo-gateway
 
+## Erreurs de routage
+
+Si un service cible est injoignable, le gateway renvoie un `502 Bad Gateway`
+au format `application/problem+json`. Un délai d'attente dépassé renvoie
+un `504 Gateway Timeout`. Les réponses HTTP du service cible sont conservées.
+
+Pour tester le cas 502, arrêter le service `back-user`, puis envoyer :
+
+```sh
+curl -i -X POST http://localhost:8080/auth/login
+```
+
+Le port dépend de la configuration de déploiement. Les autres routes restent
+soumises aux règles d'authentification.
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.

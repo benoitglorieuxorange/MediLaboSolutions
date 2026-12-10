@@ -6,6 +6,8 @@ import com.bgl.back_note.dto.NoteResponseDto;
 import com.bgl.back_note.dto.ProcessResponseDto;
 import com.bgl.back_note.dto.ResponseRisk;
 import com.bgl.back_note.entities.NoteEntity;
+import com.bgl.back_note.exceptions.GlobalExceptionHandler;
+import com.bgl.back_note.exceptions.NoteNotFoundException;
 import com.bgl.back_note.mapper.NoteMapper;
 import com.bgl.back_note.repository.NoteRepository;
 import org.springframework.stereotype.Service;
@@ -62,7 +64,7 @@ public class NoteServiceImpl implements NoteService {
     // Get Note by ID
     @Override
     public NoteResponseDto getById(String id) {
-        NoteEntity note = noteRepository.findById(id).orElseThrow(() -> new RuntimeException("Note not found"));
+        NoteEntity note = noteRepository.findById(id).orElseThrow(() -> new NoteNotFoundException(id));
         return NoteMapper.toDto(note);
     }
 
@@ -71,7 +73,7 @@ public class NoteServiceImpl implements NoteService {
     @Transactional
     public ResponseRisk update(String id, NoteRequestDto noteRequestDto) {
 
-        NoteEntity existingNote = noteRepository.findById(id).orElseThrow(() -> new RuntimeException("Note not found"));
+        NoteEntity existingNote = noteRepository.findById(id).orElseThrow(() -> new NoteNotFoundException(id));
 
         NoteMapper.update(noteRequestDto, existingNote);
         ProcessResponseDto proc =
@@ -87,7 +89,7 @@ public class NoteServiceImpl implements NoteService {
     // Delete Note
     @Override
     public void delete(String id) {
-        NoteEntity existingNote = noteRepository.findById(id).orElseThrow(() -> new RuntimeException("Note not found"));
+        NoteEntity existingNote = noteRepository.findById(id).orElseThrow(() -> new NoteNotFoundException(id));
         noteRepository.delete(existingNote);
     }
 

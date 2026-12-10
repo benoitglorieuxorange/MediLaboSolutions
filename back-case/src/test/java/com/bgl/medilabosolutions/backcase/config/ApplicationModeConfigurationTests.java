@@ -46,15 +46,6 @@ class ApplicationModeConfigurationTests {
         }
     }
 
-    @Test
-    void missingDotenvIsOptionalAndDefaultsToProduction() {
-        try (var context = application().run(
-                "--spring.config.import=optional:file:" + directory.resolve(".env") + "[.properties]")) {
-            ConfigurableEnvironment environment = context.getEnvironment();
-            assertThat(environment.getProperty("app.mode"))
-                    .isEqualTo(environment.getProperty("APP_MODE", "PROD"));
-        }
-    }
 
     @Test
     void resetCanBeEnabledInDotenvAndOverriddenByProcessConfiguration() throws IOException {

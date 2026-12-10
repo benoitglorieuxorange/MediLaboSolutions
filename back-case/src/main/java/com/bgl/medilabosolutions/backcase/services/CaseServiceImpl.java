@@ -3,6 +3,7 @@ package com.bgl.medilabosolutions.backcase.services;
 
 import java.util.List;
 
+import com.bgl.medilabosolutions.backcase.exceptions.CaseNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -68,7 +69,7 @@ public class CaseServiceImpl implements CaseService {
     @Transactional
     public CaseResponseDto updateCase(Long id, CaseRequestDto caseRequestDto) {
         var caseEntity = caseRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Case not found"));
+                .orElseThrow(() -> new CaseNotFoundException(id));
         caseMapper.updateEntityFromDto(caseRequestDto, caseEntity);
         caseRepository.save(caseEntity);
         return caseMapper.toDto(caseEntity);

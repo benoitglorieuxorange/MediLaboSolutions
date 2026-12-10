@@ -32,14 +32,14 @@ public class CaseController {
     }
 
     @PostMapping
-    public ResponseEntity<CaseResponseDto> createCase(@RequestBody CaseRequestDto caseRequestDto) {
+    public ResponseEntity<CaseResponseDto> createCase(@Valid @RequestBody CaseRequestDto caseRequestDto) {
         CaseResponseDto createdCase = caseService.createCase(caseRequestDto);
         return ResponseEntity.ok(createdCase);
     }
 
 
     @PutMapping("/{id}")
-    public CaseResponseDto updateCase(@PathVariable Long id, @RequestBody CaseRequestDto caseRequestDto) {
+    public CaseResponseDto updateCase(@PathVariable Long id, @Valid @RequestBody CaseRequestDto caseRequestDto) {
         return caseService.updateCase(id, caseRequestDto);
     }
 

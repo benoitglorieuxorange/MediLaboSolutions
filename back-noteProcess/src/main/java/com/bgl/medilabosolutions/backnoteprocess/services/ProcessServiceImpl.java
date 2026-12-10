@@ -5,6 +5,8 @@ import com.bgl.medilabosolutions.backnoteprocess.dto.CaseRequestDto;
 import com.bgl.medilabosolutions.backnoteprocess.dto.ProcessRequestDto;
 import com.bgl.medilabosolutions.backnoteprocess.dto.ProcessResponseDto;
 import com.bgl.medilabosolutions.backnoteprocess.enums.RiskState;
+import com.bgl.medilabosolutions.backnoteprocess.exceptions.PatientNotFoundException;
+import com.bgl.medilabosolutions.backnoteprocess.exceptions.UnsupportedPatientDataException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -64,8 +66,7 @@ public class ProcessServiceImpl implements ProcessService {
 
 
         CaseRequestDto patient = caseRequest.getCaseById(processRequestDto.patientId())
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Patient introuvable : " + processRequestDto.patientId()));
+                .orElseThrow(() -> new PatientNotFoundException(processRequestDto.patientId()));
 
 
         int age = calculAge(patient.dateNaissance());
@@ -118,7 +119,7 @@ public class ProcessServiceImpl implements ProcessService {
                 }
                 return new ProcessResponseDto(RiskState.NONE);
             default:
-                throw new IllegalArgumentException("Sexe non géré : " + sexe);
+                throw new UnsupportedPatientDataException(sexe);
         }
 
     }

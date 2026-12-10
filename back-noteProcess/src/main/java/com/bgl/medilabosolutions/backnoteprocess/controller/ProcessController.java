@@ -5,6 +5,7 @@ import com.bgl.medilabosolutions.backnoteprocess.dto.ProcessRequestDto;
 import com.bgl.medilabosolutions.backnoteprocess.dto.ProcessResponseDto;
 import com.bgl.medilabosolutions.backnoteprocess.services.CaseClientRequest;
 import com.bgl.medilabosolutions.backnoteprocess.services.ProcessService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,7 +25,7 @@ public class ProcessController {
     }
 
     @PostMapping
-    public ResponseEntity<ProcessResponseDto> getNote(@RequestBody ProcessRequestDto processRequestDto) {
+    public ResponseEntity<ProcessResponseDto> getNote(@Valid @RequestBody ProcessRequestDto processRequestDto) {
         ProcessResponseDto response = processService.getNote(processRequestDto);
                 return ResponseEntity.ok(response);
     }

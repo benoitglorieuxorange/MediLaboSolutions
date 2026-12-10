@@ -5,6 +5,7 @@ import com.bgl.back_note.dto.NoteResponseDto;
 import com.bgl.back_note.dto.ProcessResponseDto;
 import com.bgl.back_note.dto.ResponseRisk;
 import com.bgl.back_note.services.NoteService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,21 +27,15 @@ public class NoteController {
         return ResponseEntity.ok(noteService.getAll());
     }
 
-//    // Get Note by Id
-//    @GetMapping("/patient/{id}")
-//    public ResponseEntity<NoteResponseDto> getById(@PathVariable String id) {
-//        return ResponseEntity.ok(noteService.getById(id));
-//    }
-
     // Create Note
     @PostMapping
-    public ResponseEntity<ResponseRisk> create(@RequestBody NoteRequestDto noteRequestDto) {
+    public ResponseEntity<ResponseRisk> create(@Valid @RequestBody NoteRequestDto noteRequestDto) {
         return ResponseEntity.ok(noteService.create(noteRequestDto));
     }
 
     // Update Note
     @PutMapping("/{id}")
-    public ResponseEntity<ResponseRisk> update(@PathVariable String id, @RequestBody NoteRequestDto noteRequestDto) {
+    public ResponseEntity<ResponseRisk> update(@PathVariable String id, @Valid @RequestBody NoteRequestDto noteRequestDto) {
         return ResponseEntity.ok(noteService.update(id, noteRequestDto));
     }
 

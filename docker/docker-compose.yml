@@ -5,8 +5,8 @@ services:
     container_name: postgres-db-auth
     environment:
       POSTGRES_DB: auth_db
-      POSTGRES_USER: globe
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U globe -d auth_db"]
       interval: 5s
@@ -24,8 +24,8 @@ services:
     container_name: postgres-db-case
     environment:
       POSTGRES_DB: case_db
-      POSTGRES_USER: globe
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U globe -d case_db"]
       interval: 5s
@@ -83,12 +83,12 @@ services:
     environment:
       - JWT_SECRET=${JWT_SECRET}
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db-auth:5432/auth_db
-      - SPRING_DATASOURCE_USERNAME=globe
-      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
       - APP_ADMIN_EMAIL=${APP_ADMIN_EMAIL}
       - APP_ADMIN_PASSWORD=${APP_ADMIN_PASSWORD}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      test: ["CMD", "curl", "-f", "http://back-user:8081/actuator/health"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -109,10 +109,10 @@ services:
       - SEEDER_RESET=${APP_RESET}
       - JWT_SECRET=${JWT_SECRET}
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db-case:5432/case_db
-      - SPRING_DATASOURCE_USERNAME=globe
-      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+      test: ["CMD", "curl", "-f", "http://back-case:8082/actuator/health"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -137,7 +137,7 @@ services:
       - CASE_URL=${CASE_URL:-http://back-case:8082}
       - PROCESS_URL=${PROCESS_URL:-http://back-noteprocess:8084}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8083/actuator/health"]
+      test: ["CMD", "curl", "-f", "http://back-note:8083/actuator/health"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -159,7 +159,7 @@ services:
       - JWT_SECRET=${JWT_SECRET}
       # ajoute ici ses variables (URL de back-note, etc.)
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8084/actuator/health"]
+      test: ["CMD", "curl", "-f", "http://back-noteprocess:8084/actuator/health"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -184,7 +184,7 @@ services:
       - BACK_USER_URI=http://back-user:8081
       # - BACK_NOTE_URI=http://back-note:8083   # si la gateway route vers les notes
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      test: ["CMD", "curl", "-f", "http://gateway:8080/actuator/health"]
       interval: 10s
       timeout: 5s
       retries: 10

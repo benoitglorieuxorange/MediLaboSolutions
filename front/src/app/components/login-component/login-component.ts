@@ -23,7 +23,7 @@ export class LoginComponent {
     onSubmit(): void {
         this.authService.login(this.email, this.password).subscribe({
             next: (response) => {
-                this.authService.saveToken(response.token);
+                this.authService.saveTokens(response.token, response.refreshToken);
                 this.router.navigate(['/cases']);
             },
             error: (error) => {

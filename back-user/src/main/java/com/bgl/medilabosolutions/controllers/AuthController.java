@@ -1,6 +1,7 @@
 package com.bgl.medilabosolutions.controllers;
 
 import com.bgl.medilabosolutions.dto.LoginRequest;
+import com.bgl.medilabosolutions.dto.RefreshRequest;
 import com.bgl.medilabosolutions.security.TokenService;
 import jakarta.validation.Valid;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -29,6 +30,14 @@ public class AuthController {
     public Map<String, String> login(@Valid @RequestBody LoginRequest req) {
         Authentication auth = authManager.authenticate(
                 new UsernamePasswordAuthenticationToken(req.email(), req.password()));
-        return Map.of("token", tokenService.generateToken(auth));
+        return Map.of(
+                "token", tokenService.generateToken(auth),
+                "refreshToken", tokenService.generateRefreshToken(auth));
     }
+
+    @PostMapping("/refresh")
+    public Map<String, String> refresh(@Valid @RequestBody RefreshRequest req) {
+        return Map.of("token", tokenService.refresh(req.refreshToken()));
+    }
+
 }

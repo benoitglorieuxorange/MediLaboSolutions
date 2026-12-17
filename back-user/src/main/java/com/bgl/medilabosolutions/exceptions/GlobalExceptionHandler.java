@@ -15,6 +15,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.security.oauth2.jwt.JwtException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -74,6 +75,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AuthenticationException.class)
     public ProblemDetail handleAuthentication(AuthenticationException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Identifiants invalides");
+    }
+
+    // 401 : refresh token invalide ou expiré
+    @ExceptionHandler(JwtException.class)
+    public ProblemDetail handleInvalidJwt(JwtException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Refresh token invalide ou expiré");
     }
 
     // 403 : rôle insuffisant (erreurs levées par @PreAuthorize)

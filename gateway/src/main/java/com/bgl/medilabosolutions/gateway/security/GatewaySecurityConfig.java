@@ -39,9 +39,8 @@ public class GatewaySecurityConfig {
                 .cors(org.springframework.security.config.Customizer.withDefaults())
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(requests -> requests
-                        //.requestMatchers("/public/**").permitAll() // Routes publiques autorisées
                         .requestMatchers("/actuator/health", "/actuator/health/**", "/error").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/auth/login", "/auth/refresh").permitAll()
                         .anyRequest().authenticated()          // Tout le reste nécessite un JWT valide
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2

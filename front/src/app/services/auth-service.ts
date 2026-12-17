@@ -17,10 +17,19 @@ export class AuthService {
         return this.http.post<LoginResponse>(this.apiUrl, { email, password });
     }
 
-    saveToken(token: string): void {
+    saveTokens(token: string, refreshToken: string): void {
         localStorage.setItem('token', token);
+        localStorage.setItem('refreshToken', refreshToken);
         this.isLoggedIn.set(true);
     }
+
+    getRefreshToken() { return localStorage.getItem('refreshToken'); }
+
+    refresh(): Observable<{ token: string }> {
+      return this.http.post<{ token: string }>('http://localhost:8080/auth/refresh',
+        { refreshToken: this.getRefreshToken() });
+    }
+
 
     getToken(): string | null {
         return localStorage.getItem('token');
@@ -39,6 +48,7 @@ export class AuthService {
 
     logout(): void {
         localStorage.removeItem('token');
+        localStorage.removeItem('refreshToken');
         this.isLoggedIn.set(false);
     }
 

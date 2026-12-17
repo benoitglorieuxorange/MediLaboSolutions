@@ -82,6 +82,9 @@ services:
       - "8081:8081"
     environment:
       - JWT_SECRET=${JWT_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      - APP_MODE=${APP_MODE}
+      - APP_RESET=${APP_RESET}
       - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db-auth:5432/auth_db
       - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER}
       - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}

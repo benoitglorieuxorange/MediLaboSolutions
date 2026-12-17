@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="back-note" />
+        <module name="back-case" />
+        <module name="gateway" />
+        <module name="medilabosolutions" />
+        <module name="back-noteProcess" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="back-case" options="-parameters" />
+      <module name="back-note" options="-parameters" />
+      <module name="back-noteProcess" options="-parameters" />
+      <module name="gateway" options="-parameters" />
+      <module name="medilabosolutions" options="-parameters" />
+    </option>
+  </component>
+</project>
